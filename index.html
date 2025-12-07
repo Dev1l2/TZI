@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSA Шифрування - Демонстрація</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">RSA Шифрування</h1>
+            <p class="subtitle">Інтерактивна демонстрація алгоритму асиметричного шифрування</p>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-line">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-steps">
+                <div class="step active" data-step="0">
+                    <div class="step-circle">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                        </svg>
+                    </div>
+                    <span class="step-label">Вибір чисел</span>
+                </div>
+                <div class="step" data-step="1">
+                    <div class="step-circle">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </div>
+                    <span class="step-label">Генерація ключів</span>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-circle">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </div>
+                    <span class="step-label">Шифрування</span>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-circle">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+                        </svg>
+                    </div>
+                    <span class="step-label">Дешифрування</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <!-- Крок 0: Вибір простих чисел -->
+            <div id="step0" class="step-content active">
+                <div class="info-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="16" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                    </svg>
+                    <div>
+                        <h3>Крок 1: Оберіть прості числа</h3>
+                        <p>RSA починається з вибору двох різних простих чисел p і q. Для демонстрації використовуйте невеликі прості числа (наприклад, 61 і 53).</p>
+                    </div>
+                </div>
+
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label>Просте число p</label>
+                        <input type="number" id="inputP" value="61">
+                        <span class="error-message" id="errorP"></span>
+                    </div>
+                    <div class="input-group">
+                        <label>Просте число q</label>
+                        <input type="number" id="inputQ" value="53">
+                        <span class="error-message" id="errorQ"></span>
+                    </div>
+                </div>
+
+                <div class="error-message" id="generalError"></div>
+
+                <button class="btn-primary" onclick="generateKeys()">Згенерувати ключі</button>
+            </div>
+
+            <!-- Крок 1: Генерація ключів -->
+            <div id="step1" class="step-content">
+                <div class="info-box info-purple">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="16" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                    </svg>
+                    <div>
+                        <h3>Крок 2: Ключі згенеровано</h3>
+                        <p>Публічний ключ (e, n) використовується для шифрування. Приватний ключ (d, n) зберігається в секреті для дешифрування.</p>
+                    </div>
+                </div>
+
+                <div class="keys-grid">
+                    <div class="key-box key-public">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                            Публічний ключ
+                        </h3>
+                        <div class="key-values">
+                            <div><span>n =</span> <span id="publicN"></span></div>
+                            <div><span>e =</span> <span id="publicE"></span></div>
+                        </div>
+                    </div>
+
+                    <div class="key-box key-private">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                            </svg>
+                            Приватний ключ
+                        </h3>
+                        <div class="key-values">
+                            <div><span>n =</span> <span id="privateN"></span></div>
+                            <div><span>d =</span> <span id="privateD"></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calculation-box">
+                    <div class="calc-label">Обчислення:</div>
+                    <div id="phiCalculation"></div>
+                </div>
+
+                <div class="input-group">
+                    <label>Повідомлення для шифрування</label>
+                    <input type="text" id="messageInput" value="ПРИВІТ" placeholder="Введіть текст...">
+                </div>
+
+                <button class="btn-primary" onclick="encryptMessage()">Зашифрувати</button>
+            </div>
+
+            <!-- Крок 2: Шифрування -->
+            <div id="step2" class="step-content">
+                <div class="info-box info-green">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="16" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                    </svg>
+                    <div>
+                        <h3>Крок 3: Повідомлення зашифровано</h3>
+                        <p>Кожен символ перетворено в число і зашифровано за допомогою публічного ключа. Формула: C = M^e mod n</p>
+                    </div>
+                </div>
+
+                <div class="message-box">
+                    <h3>Оригінальне повідомлення:</h3>
+                    <div class="message-content" id="originalMessage"></div>
+                </div>
+
+                <div class="message-box encrypted">
+                    <h3>Зашифроване повідомлення:</h3>
+                    <div class="message-content encrypted-text" id="encryptedMessage"></div>
+                </div>
+
+                <button class="btn-primary" onclick="decryptMessage()">Дешифрувати</button>
+            </div>
+
+            <!-- Крок 3: Дешифрування -->
+            <div id="step3" class="step-content">
+                <div class="info-box info-success">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    <div>
+                        <h3>Крок 4: Повідомлення дешифровано</h3>
+                        <p>Зашифроване повідомлення відновлено за допомогою приватного ключа. Формула: M = C^d mod n</p>
+                    </div>
+                </div>
+
+                <div class="message-box encrypted">
+                    <h3>Зашифроване повідомлення:</h3>
+                    <div class="message-content encrypted-text" id="encryptedDisplay"></div>
+                </div>
+
+                <div class="message-box">
+                    <h3>Дешифроване повідомлення:</h3>
+                    <div class="message-content success-text" id="decryptedMessage"></div>
+                </div>
+
+                <button class="btn-secondary" onclick="reset()">Почати спочатку</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
